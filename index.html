@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Student Login</h2>
+    <form id="loginForm">
+      <input type="text" id="name" placeholder="Enter your name" required />
+      <input type="text" id="rollNumber" placeholder="Enter your roll number" required />
+      <input type="submit" value="Start Exam" />
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const roll = document.getElementById("rollNumber").value;
+
+      localStorage.setItem("studentName", name);
+      localStorage.setItem("rollNumber", roll);
+
+      window.location.href = "exam.html";
+    });
+  </script>
+</body>
+</html>

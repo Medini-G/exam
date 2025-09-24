@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Online Exam</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Online Examination</h2>
+    <div id="studentInfo"></div>
+    <p><strong>Time Left:</strong> <span id="timer">05:00</span></p>
+
+    <form id="examForm">
+      <div class="question">
+        <label>1. What is the capital of India?</label><br/>
+        <div class="options">
+          <input type="radio" name="q1" value="a"> A) Mumbai<br>
+          <input type="radio" name="q1" value="b"> B) Delhi<br>
+          <input type="radio" name="q1" value="c"> C) Chennai<br>
+          <input type="radio" name="q1" value="d"> D) Kolkata<br>
+        </div>
+      </div>
+
+      <div class="question">
+        <label>2. Who is known as Father of Computer?</label><br/>
+        <div class="options">
+          <input type="radio" name="q2" value="a"> A) Alan Turing<br>
+          <input type="radio" name="q2" value="b"> B) Charles Babbage<br>
+          <input type="radio" name="q2" value="c"> C) Steve Jobs<br>
+          <input type="radio" name="q2" value="d"> D) Bill Gates<br>
+        </div>
+      </div>
+      <div class="question">
+<label>3. What is the capital of France?</label><br />
+<div class="options">
+<input type="radio" name="question1" value="a" /> A) Berlin<br>
+<input type="radio" name="question1" value="b" /> B) Paris<br />
+<input type="radio" name="question1" value="c" /> C) Madrid<br />
+<input type="radio" name="question1" value="d" /> D) Rome<br />
+ 
+</div>
+</div>
+<div class="question">
+<label>4. Which planet is known as the Red Planet?</label><br />
+<div class="options">
+<input type="radio" name="question2" value="a" /> A) Earth<br />
+<input type="radio" name="question2" value="b" /> B) Mars<br />
+<input type="radio" name="question2" value="c" /> C) Venus<br />
+<input type="radio" name="question2" value="d" /> D) Jupiter<br />
+</div>
+</div>
+<div class="question">
+<label>5. What is the largest ocean on Earth?</label><br />
+<div class="options">
+<input type="radio" name="question3" value="a" /> A) Atlantic Ocean<br />
+<input type="radio" name="question3" value="b" /> B) Indian Ocean<br />
+<input type="radio" name="question3" value="c" /> C) Arctic Ocean<br />
+<input type="radio" name="question3" value="d" /> D) Pacific Ocean<br />
+</div>
+</div>
+<div class="question">
+<label>6. What is the chemical symbol for gold?</label><br />
+<div class="options">
+<input type="radio" name="question4" value="a" /> A) Au<br />
+<input type="radio" name="question4" value="b" /> B) Ag<br />
+<input type="radio" name="question4" value="c" /> C) Pb<br />
+<input type="radio" name="question4" value="d" /> D) Fe<br />
+</div>
+</div>
+<div class="question">
+<label>7. Who wrote 'Romeo and Juliet'?</label><br />
+<div class="options">
+ 
+<input type="radio" name="question5" value="a" /> A) William Shakespeare<br
+/>
+<input type="radio" name="question5" value="b" /> B) Mark Twain<br />
+<input type="radio" name="question5" value="c" /> C) Ernest Hemingway<br />
+<input type="radio" name="question5" value="d" /> D) J.K. Rowling<br />
+</div>
+</div>
+<div class="question">
+<label>8. Which element has the atomic number 1?</label><br />
+<div class="options">
+<input type="radio" name="question6" value="a" /> A) Helium<br />
+<input type="radio" name="question6" value="b" /> B) Oxygen<br />
+<input type="radio" name="question6" value="c" /> C) Hydrogen<br />
+<input type="radio" name="question6" value="d" /> D) Nitrogen<br />
+</div>
+</div>
+<div class="question">
+<label>9. What is the hardest natural substance on Earth?</label><br />
+<div class="options">
+<input type="radio" name="question7" value="a" /> A) Diamond<br />
+<input type="radio" name="question7" value="b" /> B) Gold<br />
+<input type="radio" name="question7" value="c" /> C) Iron<br />
+<input type="radio" name="question7" value="d" /> D) Graphite<br />
+</div>
+</div>
+<div class="question">
+<label>10. Which gas is most abundant in the Earth's atmosphere?</label><br />
+<div class="options">
+<input type="radio" name="question8" value="a" /> A) Oxygen<br />
+<input type="radio" name="question8" value="b" /> B) Nitrogen<br />
+<input type="radio" name="question8" value="c" /> C) Carbon Dioxide<br />
+<input type="radio" name="question8" value="d" /> D) Hydrogen<br />
+ 
+</div>
+</div>
+
+
+                  
+      <input type="submit" value="Submit Exam" />
+    </form>
+  </div>
+
+  <script>
+    const name = localStorage.getItem("studentName");
+    const roll = localStorage.getItem("rollNumber");
+    document.getElementById("studentInfo").textContent = `Name: ${name} | Roll No: ${roll}`;
+
+    const correctAnswers = ['b', 'b','b', 'b', 'b', 'a', 'a', 'c', 'a', 'b']; 
+
+    document.getElementById("examForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let score = 0;
+
+      correctAnswers.forEach((answer, index) => {
+        const selected = document.querySelector(`input[name="q${index + 1}"]:checked`);
+        if (selected && selected.value === answer) {
+          score++;
+        }
+      });
+
+      localStorage.setItem("examScore", score);
+      localStorage.setItem("totalQuestions", correctAnswers.length);
+      window.location.href = "result.html";
+    });
+
+    
+    let timeLeft = 500; // seconds
+    const timerEl = document.getElementById("timer");
+
+    const timer = setInterval(() => {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      timerEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+      timeLeft--;
+      if (timeLeft < 0) {
+        clearInterval(timer);
+        document.getElementById("examForm").submit(); 
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
